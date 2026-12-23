@@ -550,8 +550,10 @@ class StreamProcessorConsumer:
                 pulsar_log_level = pulsar.LoggerLevel.Warn
 
             # Create Pulsar client with configured log level
+            token = self.config.token.get_secret_value() if self.config.token else ""
             self.client = pulsar.Client(
                 self.config.service_url,
+                authentication=pulsar.AuthenticationToken(token) if token else None,
                 logger=pulsar.ConsoleLogger(pulsar_log_level),
             )
             assert self.client is not None  # For type checker
