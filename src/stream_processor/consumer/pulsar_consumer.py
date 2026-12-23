@@ -554,6 +554,7 @@ class StreamProcessorConsumer:
             self.client = pulsar.Client(
                 self.config.service_url,
                 authentication=pulsar.AuthenticationToken(token) if token else None,
+                tls_validate_hostname=True,
                 logger=pulsar.ConsoleLogger(pulsar_log_level),
             )
             assert self.client is not None  # For type checker
