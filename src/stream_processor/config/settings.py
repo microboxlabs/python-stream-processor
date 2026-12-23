@@ -5,7 +5,7 @@ Uses pydantic-settings for environment variable loading with validation.
 
 from functools import lru_cache
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +15,7 @@ class PulsarConfig(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="PULSAR_", extra="ignore")
 
     service_url: str = Field(default="pulsar://localhost:6650", description="Pulsar broker URL")
+    token: SecretStr | None = Field(default=None, description="Pulsar token (optional)")
     topic: str = Field(
         default="persistent://streamhub/stream/frames", description="Topic to consume from"
     )
